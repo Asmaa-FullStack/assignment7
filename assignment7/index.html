@@ -1,0 +1,344 @@
+-<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-cream">
+    <nav class="navbar bg-white border-bottom py-2">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none"
+          href="#"
+        >
+          <span
+            class="brand-icon rounded-circle d-inline-flex align-items-center justify-content-center text-white"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M7 2v10h2v10h2V12h2V2h-2v6H9V2H7zm10 0v8h-2v2h2v10h2V2h-2z"
+              />
+            </svg>
+          </span>
+          <div>
+            <div class="fw-bold fs-6 lh-1 text-dark">What's For Dinner</div>
+            <small class="text-muted small-sub"
+              >Your daily meal inspiration</small
+            >
+          </div>
+        </a>
+
+        <!-- الأيقونات الأربع والصورة: تظهر من مقاس md وطالع وتختفي في الموبايل -->
+        <div class="d-none d-lg-flex align-items-center gap-3 text-secondary">
+          <button
+            id="bookmarkBtn"
+            class="btn p-0 border-0 text-secondary"
+            type="button"
+            aria-label="Bookmark"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z" />
+            </svg>
+          </button>
+          <button
+            id="historyBtn"
+            class="btn p-0 border-0 text-secondary"
+            type="button"
+            aria-label="History"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+          </button>
+          <button
+            id="settingsBtn"
+            class="btn p-0 border-0 text-secondary"
+            type="button"
+            aria-label="Settings"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+          </button>
+          <img
+            src="images/profile.jpeg"
+            alt="Profile"
+            class="avatar-img rounded-circle object-fit-cover"
+          />
+        </div>
+
+        <!-- زر الثلاث شرط: يظهر في الموبايل فقط ويختفي في الشاشات الأكبر -->
+        <button
+          id="mobileMenuBtn"
+          class="btn p-1 border-0 text-secondary d-md-none mobile-menu-btn"
+          type="button"
+          aria-label="Menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <div
+        class="card border-0 shadow rounded-4 overflow-hidden mx-auto recipe-card"
+      >
+        <div class="row g-0">
+          <div class="col-lg-5 position-relative meal-image-col">
+            <img
+              id="mealImage"
+              src="images/Mediterranean Quinoa Bowl.jpeg"
+              alt="Meal Image"
+              class="w-100 h-100 object-fit-cover"
+            />
+
+            <div
+              class="position-absolute top-0 start-0 m-3 bg-white rounded-pill px-3 py-1 shadow-sm small fw-semibold d-flex align-items-center gap-1"
+            >
+              <span class="text-warning">★</span>
+              <span id="mealRating">4.5</span>
+              <span class="text-muted fw-normal"
+                >(<span id="mealReviews">156</span> reviews)</span
+              >
+            </div>
+
+            <div
+              class="position-absolute bottom-0 start-0 end-0 m-3 bg-white rounded-4 p-3 shadow-sm"
+            >
+              <div class="row text-center g-2 align-items-center">
+                <div class="col-4">
+                  <div class="d-flex justify-content-center mb-1 text-orange">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 10.414 3.293 3.293-1.414 1.414L11 13.242V7h2z"
+                      />
+                    </svg>
+                  </div>
+                  <small class="text-muted d-block lh-1 mb-1">Prep Time</small>
+                  <span id="prepTime" class="fw-bold small">20 min</span>
+                </div>
+                <div class="col-4">
+                  <div class="d-flex justify-content-center mb-1 text-danger">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 640 512"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M293.5 3.8c19.7 17.8 38.2 37 55.5 57.7c7.9-9.9 16.8-20.7 26.5-29.5c5.6-5.1 14.4-5.1 20 0c24.7 22.7 45.6 52.7 60.4 81.1c14.5 28 24.2 58.8 24.2 79C480 280 408.7 352 320 352c-89.7 0-160-72.1-160-159.8c0-26.4 12.7-60.7 32.4-92.6c20-32.4 48.1-66.1 81.4-95.8c2.8-2.5 6.4-3.8 10-3.7c3.5 0 7 1.3 9.8 3.8zM370 273c30-21 38-63 20-96c-2-4-4-8-7-12l-36 42s-58-74-62-79c-30 37-45 58-45 82c0 49 36 78 81 78c18 0 34-5 49-15zM32 288c0-17.7 14.3-32 32-32H96c17.7 0 32 14.3 32 32s-14.3 32-32 32v64H544V320c-17.7 0-32-14.3-32-32s14.3-32 32-32h32c17.7 0 32 14.3 32 32v96c0 17.7-14.3 32-32 32v64c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V416c-17.7 0-32-14.3-32-32V288zM320 480a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm160-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM192 480a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+                      />
+                    </svg>
+                  </div>
+                  <small class="text-muted d-block lh-1 mb-1">Cook Time</small>
+                  <span id="cookTime" class="fw-bold small">35 min</span>
+                </div>
+                <div class="col-4">
+                  <div class="d-flex justify-content-center mb-1 text-primary">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 640 512"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"
+                      />
+                    </svg>
+                  </div>
+                  <small class="text-muted d-block lh-1 mb-1">Servings</small>
+                  <span id="servings" class="fw-bold small">2 people</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-7 bg-white p-4 p-md-5 d-flex flex-column justify-content-between"
+          >
+            <div>
+              <div
+                class="d-flex justify-content-between align-items-start gap-3"
+              >
+                <div>
+                  <div class="d-flex gap-2 mb-2">
+                    <span
+                      id="mealLevel"
+                      class="badge rounded-pill tag-easy px-3 py-1 fw-medium"
+                      >Easy</span
+                    >
+                    <span
+                      id="mealCuisine"
+                      class="badge rounded-pill tag-cuisine px-3 py-1 fw-medium"
+                      >Mediterranean</span
+                    >
+                  </div>
+                  <h2 id="mealTitle" class="fw-bold mb-1">
+                    Mediterranean Quinoa Bowl
+                  </h2>
+                  <p id="mealDesc" class="text-muted small mb-3">
+                    Healthy bowl with quinoa, vegetables, and tahini dressing
+                  </p>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button
+                    id="saveMealBtn"
+                    class="btn btn-orange-soft rounded-3 px-2 py-1"
+                    type="button"
+                    aria-label="Save"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    id="shareMealBtn"
+                    class="btn btn-orange-soft rounded-3 px-2 py-1"
+                    type="button"
+                    aria-label="Share"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="18" cy="5" r="3" />
+                      <circle cx="6" cy="12" r="3" />
+                      <circle cx="18" cy="19" r="3" />
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="extendedAlert"
+                class="alert alert-danger border-0 border-start border-4 border-danger py-2 px-3 small mb-3"
+              >
+                <div class="fw-bold d-flex align-items-center gap-1">
+                  <span>▲</span>
+                  <span>Extended Preparation Time</span>
+                </div>
+                <div class="ps-3">
+                  This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!
+                </div>
+              </div>
+
+              <div
+                class="d-flex justify-content-between border-bottom mb-3"
+                id="recipeTabs"
+              >
+                <button
+                  class="custom-tab active small fw-semibold pb-2 d-inline-flex align-items-center gap-1"
+                  data-tab="ingredients"
+                  type="button"
+                >
+                  <span>≡</span>
+                  <span>Ingredients</span>
+                </button>
+                <button
+                  class="custom-tab small fw-semibold pb-2 d-inline-flex align-items-center gap-1"
+                  data-tab="instructions"
+                  type="button"
+                >
+                  <span>📖</span>
+                  <span>Instructions</span>
+                </button>
+                <button
+                  class="custom-tab small fw-semibold pb-2 d-inline-flex align-items-center gap-1"
+                  data-tab="nutrition"
+                  type="button"
+                >
+                  <span>◔</span>
+                  <span>Nutrition</span>
+                </button>
+                <button
+                  class="custom-tab small fw-semibold pb-2 d-inline-flex align-items-center gap-1"
+                  data-tab="tips"
+                  type="button"
+                >
+                  <span>💡</span>
+                  <span>Chef's Tips</span>
+                </button>
+              </div>
+
+              <div id="tabContent" class="tab-scroll-area pe-2"></div>
+            </div>
+
+            <div class="pt-3 mt-3 border-top">
+              <button
+                id="tryAnotherBtn"
+                class="btn btn-orange text-white fw-semibold px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2"
+                type="button"
+              >
+                <span>↻</span>
+                <span>Try Another Recipe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

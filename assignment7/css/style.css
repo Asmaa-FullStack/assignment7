@@ -1,0 +1,130 @@
+.bg-cream {
+  background-color: #fdf8ee;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #f94c10;
+}
+
+.small-sub {
+  font-size: 0.72rem;
+}
+
+.avatar-img {
+  width: 28px;
+  height: 28px;
+}
+
+.recipe-card {
+  max-width: 1050px;
+}
+
+.meal-image-col {
+  min-height: 520px;
+}
+
+.text-orange {
+  color: #f94c10;
+}
+
+.tag-easy {
+  background-color: #e9f7ef;
+  color: #198754;
+}
+
+.tag-cuisine {
+  background-color: #eef2f7;
+  color: #495057;
+}
+
+.btn-orange {
+  background-color: #f94c10;
+  border-color: #f94c10;
+}
+
+.btn-orange:hover {
+  background-color: #dc3f09;
+  border-color: #dc3f09;
+}
+
+.btn-orange-soft {
+  background-color: #fff1eb;
+  color: #f94c10;
+}
+
+.custom-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #6c757d;
+  margin-bottom: -1px;
+}
+
+.custom-tab:hover {
+  color: #212529;
+  border-bottom-color: #dee2e6;
+}
+
+.custom-tab.active {
+  color: #f94c10;
+  border-bottom-color: #f94c10;
+}
+
+.tab-scroll-area {
+  height: 260px;
+  overflow-y: auto;
+}
+
+.ingredients-box {
+  background-color: #fff9f2;
+}
+
+.step-badge {
+  min-width: 24px;
+  height: 24px;
+  background-color: #f94c10;
+  color: #fff;
+  font-size: 0.78rem;
+}
+
+.tip-card {
+  background-color: #fff9f2;
+  border-left: 4px solid #f59e0b;
+}
+#bookmarkBtn,
+#historyBtn,
+#settingsBtn {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#bookmarkBtn:hover,
+#historyBtn:hover,
+#settingsBtn:hover {
+  color: #ea580c !important;
+  transform: translateY(-1px);
+}
+
+.mobile-menu-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-menu-btn:hover {
+  color: #ea580c !important;
+}
+@media (max-width: 767.98px) {
+  .mobile-menu-btn {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
